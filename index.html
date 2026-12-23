@@ -33,11 +33,33 @@
     .readout { position: absolute; z-index: 8; background: rgba(36,63,52,.94); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px; pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mute); font-size: 15px; }
 
-    aside { border-left: 1px solid var(--line); background: #fff; overflow-y: auto; display: flex; flex-direction: column; }
-    .sb-title { background: var(--ink2); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 10px 18px; position: sticky; top: 0; z-index: 2; }
-    body:not(.embed) .sb-title { display: none; }
-    .pad { padding: 16px 18px 28px; }
-    #picker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; font-size: 11px; color: var(--mute); }
+    aside { border-left: 1px solid var(--line); background: #fff; min-height: 0; display: flex; flex-direction: column; }
+    .sb-title { background: var(--ink2); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 10px 18px; flex: 0 0 auto; }
+    body:not(.embed):not(.designing) .sb-title { display: none; }
+    .pad { padding: 14px 18px 28px; flex: 1; min-height: 0; overflow-y: auto; }
+
+    /* price at the top, and the choice buttons, set out as on the website builder */
+    #pricetag { flex: 0 0 auto; padding: 10px 18px 12px; border-bottom: 1px solid var(--line); } #pricetag[hidden], #picker[hidden], #selbar[hidden] { display: none; }
+    .big-price { display: block; font-size: 24px; line-height: 1.15; font-variant-numeric: tabular-nums; } .big-price.wait { color: var(--mute); font-size: 17px; padding: 3px 0; }
+    #pricetag small { display: block; color: var(--ink2); margin-top: 3px; font-size: 12.5px; }
+    .sum { margin-top: 7px; font-size: 12.5px; color: var(--ink2); max-height: 34vh; overflow-y: auto; } .sum div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; } .sum span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .topchoice { padding-bottom: 12px; border-bottom: 1px solid var(--line); } .topchoice + .topchoice { padding-top: 14px; }
+    #info .topchoice + details.acc, #info details.acc + .topchoice { border-top: 0; margin-top: 0; } #info details.acc + .topchoice { padding-top: 14px; }
+    .optrow { display: flex; gap: 7px; margin-bottom: 7px; } .optrow.wrap { flex-wrap: wrap; } .optrow.wrap .optbtn { flex: 1 1 30%; }
+    .optbtn { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 9px 5px; border: 1.5px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 1.25; cursor: pointer; transition: background .12s, border-color .12s; }
+    .optbtn:hover { border-color: #b9b7a8; } .optbtn.sel { background: var(--ink2); border-color: var(--ink2); color: #fff; } span.optbtn { cursor: default; } .optbtn .pr { font-weight: 500; font-size: 12px; opacity: .85; }
+    .optstack .optbtn { width: 100%; align-items: flex-start; text-align: left; padding: 9px 13px; margin-bottom: 7px; font-size: 13px; }
+    .fields { display: flex; gap: 10px; margin-top: 10px; } .field { flex: 1; } .field span { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .field input { width: 100%; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: #fff; } .field input:focus { outline: none; border-color: var(--ink2); }
+    .swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; } .sw { flex: 1 1 0; min-width: 30px; max-width: 40px; height: 32px; padding: 0; border: 2px solid var(--line); border-radius: 8px; cursor: pointer; } .sw.sel { border-color: #fff; box-shadow: 0 0 0 2.5px var(--ink2); }
+    .aligns { margin: 14px 0; padding: 12px 0 5px; border: solid var(--line); border-width: 1px 0; } .atitle { font-size: 12px; font-weight: 600; margin: 8px 0 6px; }
+    #links { position: absolute; top: 12px; right: 16px; z-index: 3; display: none; gap: 14px; } body.designing #links { display: flex; }
+    #links button { border: 0; background: none; padding: 4px 0; font-size: 12.5px; font-weight: 600; color: var(--ink2); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    #toast { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); max-width: min(560px, calc(100% - 32px)); z-index: 9; background: rgba(36,63,52,.95); color: #fff; font-size: 13px; padding: 9px 16px; border-radius: 9px; opacity: 0; pointer-events: none; transition: opacity .25s; } #toast.on { opacity: 1; }
+    #selbar { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 6; width: fit-content; max-width: calc(100% - 32px); background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 3px 14px rgba(36,63,52,.16); padding: 10px 14px; font-size: 13px; }
+    .bar-h { display: flex; align-items: center; gap: 10px; } .bar-h span { color: var(--mute); font-size: 12.5px; flex: 1; } #selbar .op-c { border-top: 0; margin-top: 8px; padding-top: 0; }
+    #selbar .rm { border: 1.5px solid #e3b5a8; background: #fff; color: var(--warn); border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    #picker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--mute); }
     #picker span { font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-right: 4px; }
     #picker button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; min-width: 28px; padding: 2px 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
     #picker button:hover { border-color: var(--ink2); }
@@ -143,10 +165,12 @@
       .app { grid-template-columns: 1fr; grid-template-rows: 46vh 1fr; }
       aside { border-left: 0; border-top: 1px solid var(--line); }
       .top .brand, .hint { display: none; }
+      #pricetag { padding: 8px 14px 9px; } .big-price { font-size: 20px; } .pad { padding: 12px 14px 24px; } .sb-title { display: none; } .optbtn { min-height: 42px; }
+      #selbar { left: 8px; right: 8px; bottom: 8px; max-width: calc(100% - 16px); width: auto; padding: 8px 10px; } .bar-h span { display: none; } .bar-h b { flex: 1; } #selbar .op-c { gap: 6px 8px; } #selbar .fld span { display: none; }
       .s { min-width: 40px; height: 38px; } .s[data-act="move"] { width: 44px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DuQl7WF6.js"></script>
+  <script type="module" crossorigin src="./assets/index-oWEkyf5t.js"></script>
 </head>
 <body>
   <div class="top">
@@ -159,9 +183,10 @@
     <div id="view"><div class="hint">Drag to turn · scroll to zoom</div></div>
     <aside>
       <div class="sb-title">Design</div>
+      <div id="pricetag" aria-live="polite" hidden></div>
       <div class="pad">
-        <div id="picker"></div>
         <div id="info"></div>
+        <div id="picker"></div>
       </div>
     </aside>
   </div>
