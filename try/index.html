@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Trying out: view in your garden</title>
+<style>
+  body { margin: 0; background: #f1f0ea; color: #243f34; font: 16px/1.45 Inter, "Segoe UI", system-ui, sans-serif; } main { max-width: 520px; margin: 0 auto; padding: 16px 16px 40px; }
+  img.logo { height: 38px; display: block; margin-bottom: 14px; } h1 { font-size: 22px; margin: 0 0 6px; } p { margin: 6px 0 12px; color: #4b5548; } ol { margin: 0 0 18px; padding-left: 20px; color: #4b5548; } li { margin-bottom: 5px; }
+  .card { background: #fff; border: 1.5px solid #dcdbd1; border-radius: 14px; overflow: hidden; margin-bottom: 14px; } .card img { display: block; width: 100%; } .card a { display: block; } .card div { padding: 10px 14px 14px; } .card b { display: block; font-size: 17px; } .card small { display: block; color: #6b7266; margin-bottom: 10px; font-size: 14px; }
+  .go { display: block; text-align: center; text-decoration: none; background: #ff763d; color: #fff; font-weight: 700; border-radius: 10px; padding: 13px; } .no { background: #fff; border: 1.5px solid #dcdbd1; border-radius: 12px; padding: 12px 14px; font-weight: 600; color: #243f34; }
+</style></head>
+<body><main>
+  <img class="logo" src="/logo.png" alt="IN Sheds"><h1>View in your garden: try it</h1>
+  <p>A test page. Nothing on the website links here.</p>
+  <ol><li>Stand well back from where you want it.</li><li>Press a building, point your phone at the ground and move it slowly from side to side until it appears.</li><li>Drag it to move it. Turn it with two fingers.</li></ol>
+  <div id="list"></div>
+</main>
+<script>
+  var all = [["shed-8x6", "8ft x 6ft apex shed", "About 2m x 2.5m on the ground. The one to try in a room."], ["pent-12x8", "12ft x 8ft heavy duty pent, sage green", "3.7m x 2.6m"], ["kelmarsh-8x6", "8ft x 6ft Kelmarsh with a 3ft verandah", "2m x 3.4m"], ["hartwell-14x8", "Hartwell garden room, 14ft x 8ft", "4.6m x 2.8m with the roof"], ["kilworth-20x12", "Kilworth garden room, 20ft x 12ft", "6.5m x 4m with the roof"]];
+  var ios = document.createElement("a").relList.supports("ar"), android = /Android/i.test(navigator.userAgent), here = location.origin + location.pathname.replace(/[^/]*$/, ""), list = document.getElementById("list"), gone = /[?&]no=1/.test(location.search);
+  if (gone) list.innerHTML = '<p class="no">Your phone sent you back here, so it hasn\'t got Google\'s viewer or it needs updating. Tell Claude which phone it is.</p>';
+  else if (!ios && !android) list.innerHTML = '<p class="no">Open this page on your phone to try it.</p>';
+  all.forEach(function (x) {
+    var f = here + x[0], href = ios ? x[0] + ".usdz#allowsContentScaling=0" : "intent://arvr.google.com/scene-viewer/1.2?file=" + encodeURIComponent(f + ".glb") + "&mode=ar_preferred&resizable=false&title=" + encodeURIComponent(x[1]) + "#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(here + "?no=1") + ";end;";
+    var c = document.createElement("div"); c.className = "card"; c.innerHTML = '<a' + (ios ? ' rel="ar"' : "") + '><img alt=""></a><div><b></b><small></small>' + (android ? '<a class="go">View it here</a>' : "") + "</div>";
+    c.querySelector("img").src = x[0] + ".jpg"; c.querySelector("b").textContent = x[1]; c.querySelector("small").textContent = x[2] + (ios ? " Press the picture." : "");
+    if (ios || android) c.querySelectorAll("a").forEach(function (a) { a.href = href; }); list.appendChild(c);
+  });
+</script></body></html>
