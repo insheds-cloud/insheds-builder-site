@@ -22,6 +22,7 @@
     .top .sp { flex: 1; }
     .top a { color: var(--ink2); text-decoration: none; font-size: 13px; font-weight: 600; }
     body.embed .top { display: none; }
+    body.sell #pricetag, body.sell .sb-title, body.sell #foot { display: none !important; }
     body.viewer .top, body.viewer aside, body.viewer #foot, body.viewer .hint, body.viewer #links, body.viewer #toast, body.viewer #selbar, body.viewer #planbtn { display: none !important; } body.viewer .app { grid-template-columns: 1fr !important; grid-template-rows: 1fr !important; }
 
     .app { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 384px; }
@@ -202,7 +203,7 @@
       /* a phone browser with its own bars top and bottom leaves about 670px: most of what's left goes to the buttons */
       .top { padding: 5px 12px; } .top img { height: 30px; }
       .app { grid-template-columns: 1fr; grid-template-rows: clamp(190px, 37dvh, 420px) 1fr; }
-      #links { top: 5px; } body.trade:has(#plan:not([hidden])) .app { grid-template-rows: 64dvh 1fr; }
+      #links { top: 5px; } body.trade:has(#plan:not([hidden])) .app { grid-template-rows: 64dvh 1fr; } body.see .app { grid-template-rows: 62dvh 1fr; }
       aside { border-left: 0; border-top: 1px solid var(--line); }
       .top .brand, .hint { display: none; } #links { left: 10px; right: 10px; flex-wrap: wrap; justify-content: center; gap: 0 13px; } #links button { white-space: nowrap; } #links span { display: none; }
       #quoted { padding: 7px 14px; } #quoted button { display: none; }
@@ -217,7 +218,7 @@
       #foot { padding: 4px 8px; } #foot button { min-height: 34px; padding: 3px 10px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DDRj05eR.js"></script>
+  <script type="module" crossorigin src="./assets/index-QijfxYyU.js"></script>
 </head>
 <body>
   <div class="top">
